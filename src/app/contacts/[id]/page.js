@@ -1,30 +1,28 @@
-"use client"
+"use client";
 import { use, useState, useEffect } from "react";
-export default function Contact({params}){
-    const {id} = use(params);
-    const [contacto, setContacto] = useState({})
-    
+export default function Contact({ params }) {
+  const { id } = use(params);
+  const [contacto, setContacto] = useState({});
 
-    async function fetchContact(){
-        //   /api/contact/contactuser?id=1
-        const url = "/api/contacts/contactuser?id=" + id;
-        const response = await fetch(url);
-        const body = await response.json();
+  async function fetchContact() {
+    //   /api/contact/contactuser?id=1
+    const url = "/api/contacts/contactuser?id=" + id;
+    const response = await fetch(url);
+    const body = await response.json();
 
-        setContacto(body);
+    setContacto(body);
+  }
 
-    }
+  useEffect(() => {
+    fetchContact();
+    console.log(contacto);
+  }, []);
 
-    useEffect(() => {
-        fetchContact()
-    console.log(contacto)}, []);
-
-
-
-    return(
+  return (
     <div>
-        Nombre: {contacto.nombre}
-        Apellidos: {contacto.apellidos}
-        Número de teléfono: {contacto.numero_telefono}
-    </div>)
+      Nombre: {contacto.nombre}
+      Apellidos: {contacto.apellidos}
+      Número de teléfono: {contacto.numero_telefono}
+    </div>
+  );
 }

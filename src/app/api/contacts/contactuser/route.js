@@ -5,18 +5,19 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 
 //   /api/contact/contactuser?id=1
 
+export async function GET(request) {
+  const { searchParams } = new URL(request.url);
+  const id = searchParams.get("id");
 
-export async function GET(request){
+  const { data: contact, error } = await supabase
+    .from("contacto")
+    .select("*")
+    .eq("id", id)
+    .single();
 
-    const {searchParams} = new URL(request.url);
-    const id = searchParams.get("id");
+  if (error) {
+    return new Response(JSON.stringify(error), { status: 400 });
+  }
 
-    const {data: contact , error} = await supabase.from("contacto").select("*").eq("id", id).single();
-
-    if(error){
-        return new Response(JSON.stringify(error),{status: 400});
-    }
-    
-
-    return new Response(JSON.stringify(contact),{status: 200});
+  return new Response(JSON.stringify(contact), { status: 200 });
 }
